@@ -1,55 +1,55 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import { useEventListener } from '@vueuse/core'
+import { ref, computed } from "vue";
+import { useEventListener } from "@vueuse/core";
 
 const props = defineProps({
   translate: {
     type: Number,
     required: true,
   },
-})
+});
 
-const emit = defineEmits(['update:translate'])
+const emit = defineEmits(["update:translate"]);
 
-const isResizing = ref(false)
+const isResizing = ref(false);
 
 const translateY = computed({
   get: () => props.translate,
-  set: (val) => emit('update:translate', val),
-})
+  set: (val) => emit("update:translate", val),
+});
 
 const panelStyle = computed(() => {
   return {
     transform: `translateY(-${translateY.value - 8}px)`,
-  }
-})
+  };
+});
 
 const onMouseDown = () => {
-  isResizing.value = true
-}
+  isResizing.value = true;
+};
 
 const onMouseMove = (e: MouseEvent) => {
-  if (!isResizing.value) return
+  if (!isResizing.value) return;
 
   //  Limit the translate value within 20% - 80% screen height range
-  const maxTranslate = window.innerHeight * 0.8
-  const minTranslate = window.innerHeight * 0.2
-  let newTranslate = window.innerHeight - e.clientY
+  const maxTranslate = window.innerHeight * 0.8;
+  const minTranslate = window.innerHeight * 0.2;
+  let newTranslate = window.innerHeight - e.clientY;
 
-  if (newTranslate > maxTranslate) newTranslate = maxTranslate
-  if (newTranslate < minTranslate) newTranslate = minTranslate
+  if (newTranslate > maxTranslate) newTranslate = maxTranslate;
+  if (newTranslate < minTranslate) newTranslate = minTranslate;
 
-  translateY.value = newTranslate
-}
+  translateY.value = newTranslate;
+};
 
 const onMouseUp = () => {
   if (isResizing.value) {
-    isResizing.value = false
+    isResizing.value = false;
   }
-}
+};
 
-useEventListener(window, 'mousemove', onMouseMove)
-useEventListener(window, 'mouseup', onMouseUp)
+useEventListener(window, "mousemove", onMouseMove);
+useEventListener(window, "mouseup", onMouseUp);
 </script>
 
 <template>
